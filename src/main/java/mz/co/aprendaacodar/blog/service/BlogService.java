@@ -112,6 +112,29 @@ public class BlogService {
                 postId, CommentStatus.VISIBLE, pageable), this::comment);
     }
 
+    @Transactional(readOnly = true)
+    public PageResponse<CommentResponse> adminComments(UUID postId, Pageable pageable) {
+        findPost(postId);
+        return PageResponse.from(comments.findAllByPostIdOrderByCreatedAt(postId, pageable), this::comment);
+    }
+
+    @Transactional
+    public CommentResponse updateComment(UUID adminId, UUID id, String content) {
+        BlogComment comment = comments.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Coment?rio n?o encontrado."));
+        comment.updateContent(content.trim());
+        audit.record(user(adminId), "BLOG_COMMENT_UPDATED", "BlogComment", id, Map.of());
+        return comment(comment);
+    }
+
+    @Transactional
+    public void deleteComment(UUID adminId, UUID id) {
+        BlogComment comment = comments.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Coment?rio n?o encontrado."));
+        comments.delete(comment);
+        audit.record(user(adminId), "BLOG_COMMENT_DELETED", "BlogComment", id, Map.of());
+    }
+
     @Transactional
     public void hideComment(UUID adminId, UUID id) {
         BlogComment comment = comments.findById(id)
@@ -138,6 +161,6 @@ public class BlogService {
     private CommentResponse comment(BlogComment comment) {
         return new CommentResponse(comment.getId(), comment.getAuthor().getId(),
                 comment.getAuthor().getFirstName() + " " + comment.getAuthor().getLastName(),
-                comment.getContent(), comment.getCreatedAt());
+                comment.getContent(), comment.getCreatedAt(), comment.getStatus());
     }
 }

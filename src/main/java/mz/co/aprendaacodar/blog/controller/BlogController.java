@@ -74,6 +74,25 @@ public class BlogController {
         return service.visibleComments(id, pageable);
     }
 
+    @GetMapping("/admin/blog/posts/{id}/comments")
+    @PreAuthorize("hasRole('ADMIN')")
+    public PageResponse<CommentResponse> adminComments(@PathVariable UUID id, Pageable pageable) {
+        return service.adminComments(id, pageable);
+    }
+
+    @PutMapping("/admin/blog/comments/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public CommentResponse updateComment(Authentication authentication, @PathVariable UUID id,
+                                         @Valid @RequestBody CommentRequest request) {
+        return service.updateComment((UUID) authentication.getPrincipal(), id, request.content());
+    }
+
+    @DeleteMapping("/admin/blog/comments/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public void deleteComment(Authentication authentication, @PathVariable UUID id) {
+        service.deleteComment((UUID) authentication.getPrincipal(), id);
+    }
+
     @PatchMapping("/admin/blog/comments/{id}/hide")
     @PreAuthorize("hasRole('ADMIN')")
     public void hide(Authentication authentication, @PathVariable UUID id) {

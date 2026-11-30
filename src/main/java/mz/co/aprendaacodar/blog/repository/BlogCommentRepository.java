@@ -10,4 +10,5 @@ import java.util.UUID;
 
 public interface BlogCommentRepository extends JpaRepository<BlogComment, UUID> {
     Page<BlogComment> findAllByPostIdAndStatusOrderByCreatedAt(UUID id, CommentStatus status, Pageable pageable);
+    Page<BlogComment> findAllByPostIdOrderByCreatedAt(UUID id, Pageable pageable);
 }
