@@ -1,0 +1,1 @@
+package mz.co.aprendaacodar.ebook;import org.springframework.data.jpa.repository.*;import java.util.*;public interface EbookRepository extends JpaRepository<Ebook,UUID>{Optional<Ebook> findBySlugAndPublishedTrue(String slug);}

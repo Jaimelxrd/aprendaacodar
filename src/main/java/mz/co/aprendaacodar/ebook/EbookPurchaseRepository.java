@@ -1,0 +1,1 @@
+package mz.co.aprendaacodar.ebook;import org.springframework.data.jpa.repository.*;import java.util.*;public interface EbookPurchaseRepository extends JpaRepository<EbookPurchase,UUID>{Optional<EbookPurchase> findByEbookIdAndStudentId(UUID ebook,UUID student);}
