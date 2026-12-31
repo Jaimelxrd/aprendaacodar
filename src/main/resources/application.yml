@@ -49,6 +49,11 @@ management:
       show-details: never
       probes:
         enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
 app:
   google:
     client-id: ${GOOGLE_CLIENT_ID:}

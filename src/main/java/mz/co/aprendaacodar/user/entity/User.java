@@ -1,6 +1,7 @@
 package mz.co.aprendaacodar.user.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import mz.co.aprendaacodar.common.entity.BaseEntity;
 import mz.co.aprendaacodar.common.enums.Enums.UserRole;
 import mz.co.aprendaacodar.common.enums.Enums.UserStatus;
@@ -28,10 +29,10 @@ public class User extends BaseEntity {
         this.firstName=firstName; this.lastName=lastName; this.email=email.toLowerCase(); this.phoneNumber=phoneNumber; this.passwordHash=passwordHash; this.role=role; this.status=UserStatus.ACTIVE;
     }
     public String getFirstName(){return firstName;} public String getLastName(){return lastName;} public String getEmail(){return email;}
-    public String getPhoneNumber(){return phoneNumber;} public String getPasswordHash(){return passwordHash;} public UserRole getRole(){return role;}
-    public UserStatus getStatus(){return status;} public Instant getLastLoginAt(){return lastLoginAt;} public String getProfilePhotoKey(){return profilePhotoKey;} public String getGoogleSubject(){return googleSubject;}
+    public String getPhoneNumber(){return phoneNumber;} @JsonIgnore public String getPasswordHash(){return passwordHash;} public UserRole getRole(){return role;}
+    public UserStatus getStatus(){return status;} public Instant getLastLoginAt(){return lastLoginAt;} public String getProfilePhotoKey(){return profilePhotoKey;} @JsonIgnore public String getGoogleSubject(){return googleSubject;}
     public boolean isEmailVerified(){return emailVerified;}
-    public String getEmailVerificationCodeHash(){return emailVerificationCodeHash;} public Instant getEmailVerificationExpiresAt(){return emailVerificationExpiresAt;} public Instant getEmailVerificationSentAt(){return emailVerificationSentAt;} public int getEmailVerificationAttempts(){return emailVerificationAttempts;}
+    @JsonIgnore public String getEmailVerificationCodeHash(){return emailVerificationCodeHash;} @JsonIgnore public Instant getEmailVerificationExpiresAt(){return emailVerificationExpiresAt;} @JsonIgnore public Instant getEmailVerificationSentAt(){return emailVerificationSentAt;} @JsonIgnore public int getEmailVerificationAttempts(){return emailVerificationAttempts;}
     public void updateProfile(String first, String last, String phone){firstName=first;lastName=last;phoneNumber=phone;}
  public void setStatus(UserStatus status){this.status=status;} public void setLastLoginAt(Instant value){lastLoginAt=value;} public void setEmail(String email){this.email=email.trim().toLowerCase();}
     public void setPasswordHash(String value){passwordHash=value;} public void setProfilePhotoKey(String value){profilePhotoKey=value;}

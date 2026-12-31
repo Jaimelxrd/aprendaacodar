@@ -10,3 +10,9 @@ app:
   cors-origin: ${FRONTEND_URL}
   jwt:
     secret: ${JWT_SECRET}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
