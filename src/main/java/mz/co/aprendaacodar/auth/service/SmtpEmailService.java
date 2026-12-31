@@ -30,4 +30,16 @@ public class SmtpEmailService implements EmailService {
                 "\n\nSe não fez este pedido, ignore esta mensagem.");
         mailSender.send(message);
     }
+
+    @Override
+    public void sendEmailVerification(String recipient, String firstName, String code) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(from);
+        message.setTo(recipient);
+        message.setSubject("Confirme o seu e-mail — Aprenda a Codar");
+        message.setText("Olá, " + firstName + ".\n\n" +
+                "Use este código para confirmar o seu e-mail: " + code + "\n\n" +
+                "O código expira em 10 minutos. Se não criou uma conta no Aprenda a Codar, ignore esta mensagem.");
+        mailSender.send(message);
+    }
 }

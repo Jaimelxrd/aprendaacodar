@@ -13,6 +13,11 @@ public class User extends BaseEntity {
     @Column(nullable=false, unique=true, length=254) private String email;
     @Column(length=30) private String phoneNumber;
     @Column(nullable=false) private String passwordHash;
+    @Column(name="google_subject", unique=true, length=255) private String googleSubject;
+    @Column(name="email_verification_code_hash", length=100) private String emailVerificationCodeHash;
+    @Column(name="email_verification_expires_at") private Instant emailVerificationExpiresAt;
+    @Column(name="email_verification_sent_at") private Instant emailVerificationSentAt;
+    @Column(name="email_verification_attempts", nullable=false) private int emailVerificationAttempts;
     @Column(length=500) private String profilePhotoKey;
     @Enumerated(EnumType.STRING) @Column(nullable=false, length=20) private UserRole role;
     @Enumerated(EnumType.STRING) @Column(nullable=false, length=20) private UserStatus status = UserStatus.ACTIVE;
@@ -24,9 +29,15 @@ public class User extends BaseEntity {
     }
     public String getFirstName(){return firstName;} public String getLastName(){return lastName;} public String getEmail(){return email;}
     public String getPhoneNumber(){return phoneNumber;} public String getPasswordHash(){return passwordHash;} public UserRole getRole(){return role;}
-    public UserStatus getStatus(){return status;} public Instant getLastLoginAt(){return lastLoginAt;} public String getProfilePhotoKey(){return profilePhotoKey;}
+    public UserStatus getStatus(){return status;} public Instant getLastLoginAt(){return lastLoginAt;} public String getProfilePhotoKey(){return profilePhotoKey;} public String getGoogleSubject(){return googleSubject;}
+    public boolean isEmailVerified(){return emailVerified;}
+    public String getEmailVerificationCodeHash(){return emailVerificationCodeHash;} public Instant getEmailVerificationExpiresAt(){return emailVerificationExpiresAt;} public Instant getEmailVerificationSentAt(){return emailVerificationSentAt;} public int getEmailVerificationAttempts(){return emailVerificationAttempts;}
     public void updateProfile(String first, String last, String phone){firstName=first;lastName=last;phoneNumber=phone;}
  public void setStatus(UserStatus status){this.status=status;} public void setLastLoginAt(Instant value){lastLoginAt=value;} public void setEmail(String email){this.email=email.trim().toLowerCase();}
     public void setPasswordHash(String value){passwordHash=value;} public void setProfilePhotoKey(String value){profilePhotoKey=value;}
     public void setEmailVerified(boolean value){emailVerified=value;}
+    public void setGoogleSubject(String value){this.googleSubject=value;}
+    public void setEmailVerificationCode(String hash,Instant expiresAt,Instant sentAt){emailVerificationCodeHash=hash;emailVerificationExpiresAt=expiresAt;emailVerificationSentAt=sentAt;emailVerificationAttempts=0;}
+    public int recordEmailVerificationFailure(){return ++emailVerificationAttempts;}
+    public void clearEmailVerificationCode(){emailVerificationCodeHash=null;emailVerificationExpiresAt=null;emailVerificationAttempts=0;}
 }

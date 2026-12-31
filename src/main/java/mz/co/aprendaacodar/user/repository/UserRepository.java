@@ -6,6 +6,7 @@ import java.util.UUID;
 import mz.co.aprendaacodar.common.enums.Enums.UserRole;
 public interface UserRepository extends JpaRepository<User, UUID> {
  Optional<User> findByEmailIgnoreCase(String email);
+ Optional<User> findByGoogleSubject(String googleSubject);
  boolean existsByEmailIgnoreCase(String email);
  boolean existsByRole(UserRole role);
  long countByRole(UserRole role);

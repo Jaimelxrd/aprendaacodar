@@ -26,7 +26,7 @@ class AuthServiceTest {
     void setUp() {
         users = mock(UserRepository.class);
         passwords = mock(PasswordEncoder.class);
-        service = new AuthService(users, mock(RefreshTokenRepository.class), passwords, mock(JwtService.class), 1000L);
+        service = new AuthService(users, mock(RefreshTokenRepository.class), passwords, mock(JwtService.class), mock(EmailVerificationService.class), 1000L);
     }
 
     @Test
