@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @ConditionalOnProperty(prefix = "app.mail", name = "enabled", havingValue = "true")
+@ConditionalOnProperty(prefix = "app.mail", name = "provider", havingValue = "smtp", matchIfMissing = true)
 public class SmtpEmailService implements EmailService {
     private final JavaMailSender mailSender;
     private final String from;

@@ -64,7 +64,9 @@ app:
     private-bucket: ${SUPABASE_PRIVATE_BUCKET:aprenda-acodar-private}
   mail:
     enabled: ${MAIL_ENABLED:false}
+    provider: ${MAIL_PROVIDER:smtp}
     from: ${MAIL_FROM:}
+    resend-api-key: ${RESEND_API_KEY:}
   bootstrap-admin:
     first-name: ${APP_ADMIN_FIRST_NAME:}
     last-name: ${APP_ADMIN_LAST_NAME:}
