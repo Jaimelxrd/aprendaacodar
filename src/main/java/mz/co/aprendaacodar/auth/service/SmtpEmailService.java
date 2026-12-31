@@ -20,6 +20,15 @@ public class SmtpEmailService implements EmailService {
     }
 
     @Override
+    public void sendNotification(String recipient, String subject, String text) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(from);
+        message.setTo(recipient);
+        message.setSubject(subject);
+        message.setText(text);
+        mailSender.send(message);
+    }
+    @Override
     public void sendPasswordReset(String recipient, String firstName, String resetUrl) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(from);

@@ -12,6 +12,7 @@ import mz.co.aprendaacodar.course.dto.CourseDtos.TeacherSummary;
 import mz.co.aprendaacodar.course.entity.Course;
 import mz.co.aprendaacodar.course.repository.CourseRepository;
 import mz.co.aprendaacodar.storage.StorageService;
+import mz.co.aprendaacodar.notification.UserNotificationService;
 import mz.co.aprendaacodar.user.entity.User;
 import mz.co.aprendaacodar.user.repository.UserRepository;
 import org.springframework.data.domain.Pageable;
@@ -27,12 +28,14 @@ public class CourseService {
     private final UserRepository users;
     private final AuditService audit;
     private final StorageService storage;
+    private final UserNotificationService notifications;
 
-    public CourseService(CourseRepository courses, UserRepository users, AuditService audit, StorageService storage) {
+    public CourseService(CourseRepository courses, UserRepository users, AuditService audit, StorageService storage, UserNotificationService notifications) {
         this.courses = courses;
         this.users = users;
         this.audit = audit;
         this.storage = storage;
+        this.notifications = notifications;
     }
 
     @Transactional(readOnly = true)
@@ -136,7 +139,9 @@ public class CourseService {
     public CourseResponse approve(UUID actorId, UUID id) {
         User admin = user(actorId);
         Course course = find(id);
+        boolean newlyPublished = course.getStatus() != CourseStatus.PUBLISHED;
         course.approve(admin);
+        if (newlyPublished) notifications.notifyPublishedCourse(course);
         audit.record(admin, "COURSE_APPROVED", "Course", id, Map.of());
         return map(course);
     }

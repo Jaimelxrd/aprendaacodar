@@ -54,6 +54,11 @@ public class ResendEmailService implements EmailService {
         send(recipient, subject, text);
     }
 
+    @Override
+    public void sendNotification(String recipient, String subject, String text) {
+        send(recipient, subject, text);
+    }
+
     private void send(String recipient, String subject, String text) {
         try {
             byte[] body = objectMapper.writeValueAsBytes(Map.of(
