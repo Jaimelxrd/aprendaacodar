@@ -26,7 +26,7 @@ public class NotificationEmailListener {
             template = template.formatted("%s", event.studentName(), event.courseTitle(), event.lessonTitle(), event.questionContent());
         } else {
             subject = "Novo pagamento para validar — " + event.courseTitle();
-            template = "Olá, %s.\n\n%s submeteu um pagamento para o curso %s.\nValor: %s %s\nMétodo: %s\nReferência: %s\n\nAceda ao painel administrativo para validar o pagamento.";
+            template = "Olá, %s.\n\n%s submeteu um pagamento para o curso %s.\nValor: %s %s\nMétodo: %s\nContacto usado para pagar: %s\n\nAceda ao painel administrativo para validar o pagamento.";
             template = template.formatted("%s", event.studentName(), event.courseTitle(), event.amount(), event.currency(), event.method(), event.transactionReference());
         }
         for (NotificationEmailEvent.Recipient recipient : event.recipients()) {
