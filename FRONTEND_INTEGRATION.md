@@ -123,7 +123,7 @@ Estados de inscrição: `PENDING_PAYMENT`, `UNDER_REVIEW`, `ACTIVE`, `REJECTED`,
 | `POST /courses/{courseId}/enrollments` | Estudante | Solicitar inscrição; retorna Enrollment |
 | `GET /enrollments/me` | Estudante | Inscrições paginadas do estudante |
 | `GET /enrollments/{id}` | Dono ou Admin | Detalhe de inscrição |
-| `POST /enrollments/{id}/payments` | Estudante dono | `{method,transactionReference,proofFileKey?}` |
+| `POST /enrollments/{id}/payments` | Estudante dono | `{method,payerContact,proofFileKey?}` |
 | `GET /payments/me` | Estudante | Pagamentos paginados |
 | `GET /admin/enrollments` | Admin | Todas as inscrições |
 | `POST /admin/enrollments/grant` | Admin | `{studentId,courseId,reason}` |
