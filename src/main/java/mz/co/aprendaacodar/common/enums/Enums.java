@@ -8,7 +8,7 @@ public final class Enums {
     public enum CurriculumMode { MODULES, DIRECT_LESSONS }
     public enum LessonStatus { DRAFT, PUBLISHED, ARCHIVED }
     public enum EnrollmentStatus { PENDING_PAYMENT, UNDER_REVIEW, ACTIVE, REJECTED, REVOKED }
-    public enum EnrollmentSource { PAYMENT, ADMIN }
+    public enum EnrollmentSource { PAYMENT, ADMIN, FREE }
     public enum PaymentMethod { MPESA, EMOLA }
     public enum PaymentStatus { PENDING_REVIEW, APPROVED, REJECTED }
     public enum QuestionStatus { OPEN, ANSWERED, CLOSED }
