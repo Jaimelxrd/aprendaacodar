@@ -1,0 +1,3 @@
+package mz.co.aprendaacodar.exam.entity;
+import jakarta.persistence.*;import mz.co.aprendaacodar.common.entity.BaseEntity;import mz.co.aprendaacodar.course.entity.Course;
+@Entity @Table(name="final_exams") public class FinalExam extends BaseEntity {@OneToOne(optional=false,fetch=FetchType.LAZY) @JoinColumn(name="course_id",nullable=false,unique=true) private Course course;@Column(nullable=false) private int durationMinutes;protected FinalExam(){}public FinalExam(Course course,int durationMinutes){this.course=course;this.durationMinutes=durationMinutes;}public void setDurationMinutes(int value){durationMinutes=value;}public Course getCourse(){return course;}public int getDurationMinutes(){return durationMinutes;}}
