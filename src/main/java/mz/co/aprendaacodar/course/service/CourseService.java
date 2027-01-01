@@ -104,7 +104,7 @@ public class CourseService {
         }
         Course course = courses.save(new Course(request.title(), request.shortDescription(), request.description(),
                 request.coverImageKey(), request.price(), request.durationHours(), request.prerequisites(),
-                request.learningOutcomes(), request.curriculumMode(), actor));
+                request.learningOutcomes(), request.curriculumMode(), actor, request.labels()));
         if (admin) audit.record(actor, "COURSE_CREATED", "Course", course.getId(), Map.of("slug", course.getSlug()));
         return map(course);
     }
@@ -117,7 +117,7 @@ public class CourseService {
         }
         course.update(request.title(), request.shortDescription(), request.description(), request.coverImageKey(),
                 request.price(), request.durationHours(), request.prerequisites(), request.learningOutcomes(),
-                request.curriculumMode());
+                request.curriculumMode(), request.labels());
         if (admin) audit.record(user(actorId), "COURSE_UPDATED", "Course", id, Map.of("slug", course.getSlug()));
         return map(course);
     }
@@ -177,6 +177,6 @@ public class CourseService {
                 course.getPrice(), course.getCurrency(), course.getDurationHours(),
                 new TeacherSummary(course.getTeacher().getId(), course.getTeacher().getFirstName(),
                         course.getTeacher().getLastName(), null), course.getCurriculumMode(), course.getStatus(),
-                course.getPrerequisites(), course.getLearningOutcomes(), course.getRejectionReason());
+                course.getPrerequisites(), course.getLearningOutcomes(), course.getRejectionReason(), course.getLabels().stream().toList());
     }
 }

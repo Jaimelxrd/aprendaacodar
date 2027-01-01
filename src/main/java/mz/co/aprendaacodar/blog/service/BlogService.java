@@ -62,7 +62,7 @@ public class BlogService {
     public PostResponse create(UUID adminId, PostRequest request) {
         User admin = user(adminId);
         BlogPost post = posts.save(new BlogPost(request.title(), request.excerpt(), request.content(),
-                request.coverImageKey(), admin));
+                request.coverImageKey(), admin, request.labels()));
         audit.record(admin, "BLOG_POST_CREATED", "BlogPost", post.getId(), Map.of("slug", post.getSlug()));
         return post(post);
     }
@@ -70,7 +70,7 @@ public class BlogService {
     @Transactional
     public PostResponse update(UUID adminId, UUID id, PostRequest request) {
         BlogPost post = findPost(id);
-        post.update(request.title(), request.excerpt(), request.content(), request.coverImageKey());
+        post.update(request.title(), request.excerpt(), request.content(), request.coverImageKey(), request.labels());
         audit.record(user(adminId), "BLOG_POST_UPDATED", "BlogPost", id, Map.of("slug", post.getSlug()));
         return post(post);
     }
@@ -155,7 +155,7 @@ public class BlogService {
         return new PostResponse(post.getId(), post.getTitle(), post.getSlug(), post.getExcerpt(), post.getContent(),
                 post.getCoverImageKey() == null ? null : storage.url(post.getCoverImageKey(), true),
                 post.getAuthor().getId(), post.getAuthor().getFirstName() + " " + post.getAuthor().getLastName(),
-                post.getPublishedAt(), post.getStatus());
+                post.getPublishedAt(), post.getStatus(), post.getLabels().stream().toList());
     }
 
     private CommentResponse comment(BlogComment comment) {
