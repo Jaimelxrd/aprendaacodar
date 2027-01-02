@@ -22,8 +22,8 @@ public class NotificationEmailListener {
         String template;
         if (event.kind() == NotificationEmailEvent.Kind.QUESTION) {
             subject = "Nova dúvida sobre " + event.courseTitle() + " — Aprenda a Codar";
-            template = "Olá, %s.\n\n%s colocou uma dúvida no curso %s, aula %s:\n\n%s\n\nAceda ao painel para responder.";
-            template = template.formatted("%s", event.studentName(), event.courseTitle(), event.lessonTitle(), event.questionContent());
+            template = "Olá, %s.\n\n%s colocou uma dúvida no curso %s, aula %s.\nVídeo da aula: %s\n\nDúvida:\n%s\n\nAceda ao painel para responder.";
+            template = template.formatted("%s", event.studentName(), event.courseTitle(), event.lessonTitle(), event.videoUrl(), event.questionContent());
         } else {
             subject = "Novo pagamento para validar — " + event.courseTitle();
             template = "Olá, %s.\n\n%s submeteu um pagamento para o curso %s.\nValor: %s %s\nMétodo: %s\nContacto usado para pagar: %s\n\nAceda ao painel administrativo para validar o pagamento.";
